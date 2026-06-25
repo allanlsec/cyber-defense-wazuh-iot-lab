@@ -1,0 +1,41 @@
+<group name="custom,attack,">
+
+  <rule id="100010" level="3">
+    <if_sid>500</if_sid>
+    <match type="regex">Connection refused|denied|SYN</match>
+    <description>Tentativa de conexão rejeitada (baixo nível - base para correlação)</description>
+    <group>stealth_scan_base,</group>
+  </rule>
+
+  <rule id="100011" level="12" frequency="3" timeframe="2400">
+    <if_matched_group>stealth_scan_base</if_matched_group>
+    <same_srcip />
+    <description>Wazuh: detecção de possível varredura furtiva</description>
+    <group>network_scan,stealth_scan,</group>
+  </rule>
+
+  <rule id="100021" level="14" overwrite="yes">
+    <if_sid>31101</if_sid>
+    <description>Nmap detectado via erro web - alta severidade</description>
+    <group>network_scan,nmap_detected,</group>
+  </rule>
+
+  <rule id="100022" level="14" overwrite="yes">
+    <if_sid>31151</if_sid>
+    <description>Nmap detectado via múltiplos erros web - alta severidade</description>
+    <group>network_scan,nmap_detected,</group>
+  </rule>
+
+  <rule id="100031" level="15" overwrite="yes">
+    <if_sid>5710</if_sid>
+    <description>Brute force detectado - severidade crítica</description>
+    <group>authentication_failed,brute_force,</group>
+  </rule>
+
+  <rule id="100032" level="15" overwrite="yes">
+    <if_sid>5551</if_sid>
+    <description>Brute force múltiplo detectado - severidade crítica</description>
+    <group>authentication_failed,brute_force,</group>
+  </rule>
+
+</group>
