@@ -1,0 +1,23 @@
+digraph G {
+  graph [bgcolor="#0E1828",pad=".4",rankdir=TB,nodesep=".30",ranksep=".7",fontname="DejaVu Sans",label="DEMONSTRAÇÃO DO TCC  |  EXPOSIÇÃO E DEFESA",labelloc=t,fontsize=22,fontcolor="#E5EFFA"];
+  node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#F3F6FA",margin=".20,.12"];
+  edge [color="#90B7C5",arrowsize=.8,fontname="DejaVu Sans",fontcolor="#B5D5E7",fontsize=10];
+  subgraph cluster_1 {
+    label="1 · Exposição e impacto";fontcolor="#FFD0D0";color="#B55B67";style="rounded";margin=15;
+    find [label="Exposição IoT\nDescoberta com Shodan",fillcolor="#3D2938",color="#B55B67"];
+    data [label="Exfiltração simulada\nAcesso a informações",fillcolor="#3D2938",color="#B55B67"];
+    deface [label="Defacement\nAlteração do painel",fillcolor="#3D2938",color="#B55B67"];
+    {rank=same; find;data;deface}
+    find -> data -> deface;
+  }
+  subgraph cluster_2 {
+    label="2 · Hardening, detecção e resposta";fontcolor="#B4F0D7";color="#64B999";style="rounded";margin=15;
+    hard [label="Firmware · senha\nsegmentação",fillcolor="#203D39",color="#64B999"];
+    attack [label="Testes de segurança\nNmap / SSH Hydra",fillcolor="#203D39",color="#64B999"];
+    detect [label="Wazuh\nLogs · regras · alerta",fillcolor="#203D39",color="#64B999"];
+    block [label="Active Response\nBloqueio / recuperação",fillcolor="#203D39",color="#64B999"];
+    {rank=same; hard;attack;detect;block}
+    hard -> attack -> detect -> block;
+  }
+  deface -> hard [label="reduzir riscos"];
+}

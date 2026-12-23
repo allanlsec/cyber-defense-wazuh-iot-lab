@@ -1,0 +1,22 @@
+<!-- Example only: classic Wazuh 4.x. Review current settings before merging.
+     Disabled by default until rule 100032, srcip, allowlist and backend verified.
+     Do not duplicate the existing command or global section in ossec.conf.
+     Add ALL actual trusted management addresses privately, before enabling. -->
+<ossec_config>
+  <global>
+    <white_list>127.0.0.1</white_list>
+    <white_list>192.168.77.30</white_list>
+  </global>
+  <command>
+    <name>firewall-drop</name>
+    <executable>firewall-drop</executable>
+    <timeout_allowed>yes</timeout_allowed>
+  </command>
+  <active-response>
+    <disabled>yes</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>100032</rules_id>
+    <timeout>300</timeout>
+  </active-response>
+</ossec_config>

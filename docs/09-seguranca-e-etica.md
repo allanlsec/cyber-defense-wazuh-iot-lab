@@ -1,37 +1,12 @@
-# 09 — Segurança e ética
+# 09 — Segurança, ética e privacidade
 
-## Finalidade
+- Apenas ativos próprios e autorizados em laboratório isolado; Shodan contextualiza exposição, não seleciona dispositivos desconhecidos.
+- Réplica de câmera offline, sem autenticação real, exploração ou transmissão externa. Retirada simulada = cópia de arquivo criado pelo próprio programa.
+- Nmap/Hydra limitados a alvo e origem fixos, sem dicionário real, técnicas de evasão, persistência ou exfiltração remota.
+- Evitar Bridge e uplink durante testes. Preservar originais em armazenamento privado.
+- Ocultar IPs históricos, MACs, hostnames, nomes de outros autores, usuários, e-mails, credenciais, tokens, geolocalização, IDs e timestamps sensíveis.
+- Capturas: ocultação opaca de pixels; PNGs sem metadados comuns. Nunca publicar backup bruto nem material acadêmico privado.
+- Não atribuir evidência inventada ou métrica sintética a resultados históricos.
+- Apagar arquivos em novo commit não elimina histórico Git. [GitHub — dados sensíveis](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
-Este projeto tem finalidade acadêmica, defensiva e educacional.
-
-Todos os testes foram conduzidos em ambiente próprio, controlado e virtualizado.
-
-## O que não deve ser feito
-
-Não executar:
-
-- varreduras em redes de terceiros;
-- força bruta contra sistemas reais;
-- exploração de vulnerabilidades sem autorização;
-- DoS;
-- exfiltração de dados;
-- instalação de backdoor;
-- coleta de tráfego fora do laboratório.
-
-## Sanitização aplicada
-
-Para publicação pública, foram omitidos:
-
-- IPs reais;
-- hostnames;
-- nomes reais das VMs;
-- e-mails;
-- detalhes de hardware;
-- usuário local do sistema;
-- caminhos internos;
-- logs brutos;
-- prints com informações sensíveis.
-
-## Princípio do projeto
-
-O foco é demonstrar como ferramentas defensivas podem aumentar a visibilidade e a capacidade de resposta em ambientes IoT e residenciais, reduzindo riscos por meio de monitoramento, alertas, correlação de eventos e resposta ativa.
+[Política de segurança](../SECURITY.md).

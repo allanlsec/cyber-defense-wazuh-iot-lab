@@ -1,0 +1,17 @@
+<!-- Classic Wazuh 4.x candidate. Merge only missing localfiles.
+     If SSH events are journal-only, use version-supported journald collection
+     instead of duplicating auth.log. Verify file existence and permissions. -->
+<ossec_config>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/auth.log</location>
+  </localfile>
+  <localfile>
+    <log_format>apache</log_format>
+    <location>/var/log/nginx/access.log</location>
+  </localfile>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/nginx/error.log</location>
+  </localfile>
+</ossec_config>

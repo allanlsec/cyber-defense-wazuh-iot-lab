@@ -1,0 +1,179 @@
+{
+  "provenance": "deterministic offline policy model; not output from Wazuh or Fail2Ban",
+  "policy": {
+    "failures": 5,
+    "window_s": 120,
+    "ban_s": 300,
+    "target": "192.168.77.20"
+  },
+  "checks": {
+    "threshold_reached": true,
+    "subsequent_connection_blocked": true,
+    "management_access_preserved": true,
+    "access_recovers": true,
+    "independent_sources_not_blocked": true,
+    "expired_window_not_blocked": true,
+    "trusted_or_missing_origin_not_blocked": true
+  },
+  "passed": 7,
+  "total": 7,
+  "cases": {
+    "repeated_failures": [
+      {
+        "t_s": 0,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 10,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 20,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 30,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 40,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "threshold_block"
+      },
+      {
+        "t_s": 50,
+        "srcip": "192.168.77.10",
+        "event": "connect",
+        "outcome": "blocked"
+      },
+      {
+        "t_s": 60,
+        "srcip": "192.168.77.30",
+        "event": "connect",
+        "outcome": "allowed"
+      },
+      {
+        "t_s": 340,
+        "srcip": "192.168.77.10",
+        "outcome": "unblocked"
+      },
+      {
+        "t_s": 340,
+        "srcip": "192.168.77.10",
+        "event": "connect",
+        "outcome": "allowed"
+      }
+    ],
+    "independent_sources": [
+      {
+        "t_s": 0,
+        "srcip": "192.168.77.11",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 10,
+        "srcip": "192.168.77.12",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 20,
+        "srcip": "192.168.77.11",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 30,
+        "srcip": "192.168.77.12",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 40,
+        "srcip": "192.168.77.11",
+        "event": "failure",
+        "outcome": "failure_logged"
+      }
+    ],
+    "window_expired": [
+      {
+        "t_s": 0,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 121,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 242,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 363,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      },
+      {
+        "t_s": 484,
+        "srcip": "192.168.77.10",
+        "event": "failure",
+        "outcome": "failure_logged"
+      }
+    ],
+    "trusted_or_missing_origin": [
+      {
+        "t_s": 0,
+        "srcip": "192.168.77.30",
+        "event": "failure",
+        "outcome": "observe_only"
+      },
+      {
+        "t_s": 10,
+        "srcip": "192.168.77.30",
+        "event": "failure",
+        "outcome": "observe_only"
+      },
+      {
+        "t_s": 20,
+        "srcip": "192.168.77.30",
+        "event": "failure",
+        "outcome": "observe_only"
+      },
+      {
+        "t_s": 30,
+        "srcip": "192.168.77.30",
+        "event": "failure",
+        "outcome": "observe_only"
+      },
+      {
+        "t_s": 40,
+        "srcip": "192.168.77.30",
+        "event": "failure",
+        "outcome": "observe_only"
+      },
+      {
+        "t_s": 50,
+        "srcip": null,
+        "event": "failure",
+        "outcome": "observe_only"
+      }
+    ]
+  }
+}

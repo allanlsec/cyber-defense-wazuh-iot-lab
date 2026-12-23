@@ -1,0 +1,4 @@
+{"lab_provenance": "synthetic_iot_demo", "lab_event": "exposure_context", "state": "synthetic"}
+{"lab_provenance": "synthetic_iot_demo", "lab_event": "synthetic_export", "records": 3, "bytes": 419}
+{"lab_provenance": "synthetic_iot_demo", "lab_event": "deface_simulated", "changed": true}
+{"lab_provenance": "synthetic_iot_demo", "lab_event": "restore_verified", "restored": true}

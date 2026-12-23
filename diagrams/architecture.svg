@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9ac2de"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ebbb78"/></marker></defs>
+<rect width="1280" height="720" fill="#0d1828"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#e6f0fa">
+<text x="45" y="52" font-size="15" letter-spacing="2" fill="#84b6d9" font-weight="bold">CYBER DEFENSE · IoT SECURITY LAB</text>
+<text x="45" y="92" font-size="31" font-weight="bold">Arquitetura lógica de detecção e resposta</text>
+<rect x="45" y="125" width="1190" height="391" rx="15" fill="#112236" stroke="#54718e" stroke-dasharray="7 5"/>
+<text x="66" y="158" font-size="18" font-weight="bold" fill="#b4d5e9">VirtualBox / rede interna isolada</text>
+<text x="66" y="182" font-size="13" fill="#90acc4">192.168.77.0/24</text>
+<rect x="66" y="250" width="270" height="176" rx="13" fill="#392a3b" stroke="#b06f83"/>
+<rect x="505" y="250" width="270" height="176" rx="13" fill="#1d3b46" stroke="#6cc4bc"/>
+<rect x="944" y="250" width="270" height="176" rx="13" fill="#263956" stroke="#88aceb"/>
+<g font-size="21" font-weight="bold">
+<text x="201" y="287" text-anchor="middle">KALI-LAB</text>
+<text x="640" y="287" text-anchor="middle">IOT-LAB</text>
+<text x="1079" y="287" text-anchor="middle">WAZUH-LAB</text>
+</g>
+<g text-anchor="middle" font-size="15" fill="#c4dbee">
+<text x="201" y="319">Kali Linux</text><text x="201" y="343">Nmap · Hydra</text><text x="201" y="385">192.168.77.10</text>
+<text x="640" y="319">Ubuntu · Nginx · OpenSSH</text><text x="640" y="343">Agent · firewall · Fail2Ban</text><text x="640" y="385">192.168.77.20</text>
+<text x="1079" y="319">Wazuh Manager</text><text x="1079" y="343">Regras · correlação · alertas</text><text x="1079" y="385">192.168.77.30</text>
+</g>
+<g fill="none" stroke="#9ac2de" stroke-width="2.5" marker-end="url(#a)"><path d="M336 338H495"/><path d="M775 338H934"/><path d="M1079 426V556"/></g>
+<g font-size="12" text-anchor="middle" fill="#b7d7e9">
+<text x="420" y="307">Testes autorizados</text><text x="420" y="323">TCP 22 / 80 / 443</text>
+<text x="860" y="307">Telemetria</text><text x="860" y="323">Logs do agente</text>
+</g>
+<path d="M1044 250V211H640V240" stroke="#ebbb78" stroke-width="2.5" fill="none" marker-end="url(#b)"/>
+<text x="842" y="203" font-size="13" text-anchor="middle" fill="#ebbb78">Active Response · contenção no agente</text>
+<rect x="45" y="566" width="385" height="112" rx="12" fill="#263244" stroke="#8295ac" stroke-dasharray="7 5"/>
+<text x="65" y="600" font-size="19" font-weight="bold">Painel de câmera IoT</text><text x="65" y="625" font-size="14" fill="#b9cddd">Simulação de exfiltração e defacement</text><text x="65" y="648" font-size="14" fill="#b9cddd">Réplica independente da rede virtual</text>
+<rect x="850" y="566" width="385" height="112" rx="12" fill="#234039" stroke="#73c2a2"/>
+<text x="870" y="600" font-size="19" font-weight="bold">Operador SOC</text><text x="870" y="625" font-size="14" fill="#bce0d6">Dashboard · notificação · triagem</text><text x="870" y="648" font-size="14" fill="#bce0d6">Validação do bloqueio e recuperação</text>
+<text x="1100" y="543" font-size="12" fill="#b7d7e9">Alerta</text>
+</g></svg>

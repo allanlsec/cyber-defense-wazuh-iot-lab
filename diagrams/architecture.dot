@@ -1,0 +1,18 @@
+digraph G {
+  graph [bgcolor="#0E1828",pad="0.4",rankdir=TB,nodesep="0.42",ranksep="0.42",fontname="DejaVu Sans",label="ARQUITETURA LÓGICA  |  LABORATÓRIO IoT",labelloc=t,fontsize=23,fontcolor="#E5EFFA"];
+  node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,color="#416178",fillcolor="#172B40",fontcolor="#F2F7FC",margin="0.23,0.14"];
+  edge [fontname="DejaVu Sans",fontsize=10,color="#8FB6CE",fontcolor="#B5D5E7",arrowsize=.7];
+  subgraph cluster_lab {
+    label="VirtualBox  ·  Internal Network"; color="#42617F";fontcolor="#B4C8D9";style="rounded,dashed";margin=18;
+    kali [label="KALI-LAB\nKali Linux · Nmap / Hydra\n192.168.77.10",fillcolor="#382735",color="#C66978"];
+    web [label="IOT-LAB\nUbuntu · Nginx / OpenSSH\nWazuh Agent · firewall / Fail2Ban\n192.168.77.20",fillcolor="#203C48",color="#65B9B5"];
+    wazuh [label="WAZUH-LAB\nWazuh Manager · regras · correlação\n192.168.77.30",fillcolor="#263755",color="#83A8F0"];
+    kali -> web [label="testes autorizados\nTCP 22 / 80 / 443"];
+    web -> wazuh [label="telemetria\nlogs do agente"];
+    wazuh -> web [label="resposta ativa\nregra validada",color="#E7AC66",fontcolor="#E7AC66",constraint=false];
+  }
+  analyst [label="Operador SOC\nDashboard · alertas · validação",fillcolor="#274238",color="#77C4A3"];
+  wazuh -> analyst [label="alerta / investigação"];
+  mock [label="Painel de câmera IoT\nExfiltração e defacement\nRéplica independente",style="rounded,dashed,filled",fillcolor="#263044",color="#9BAAC0"];
+  {rank=same; analyst;mock}
+}

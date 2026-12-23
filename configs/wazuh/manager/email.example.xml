@@ -1,0 +1,15 @@
+<!-- Disabled example; classic Wazuh 4.x. Do not publish relay or SMTP credentials.
+     Replace reserved example values privately. Use supported authenticated relay
+     or configured notification channel according to deployed version. -->
+<ossec_config>
+  <global>
+    <email_notification>no</email_notification>
+    <smtp_server>smtp.example.invalid</smtp_server>
+    <email_from>soc@example.invalid</email_from>
+    <email_to>operator@example.invalid</email_to>
+    <email_maxperhour>10</email_maxperhour>
+  </global>
+  <alerts>
+    <email_alert_level>12</email_alert_level>
+  </alerts>
+</ossec_config>

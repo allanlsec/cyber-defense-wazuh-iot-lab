@@ -1,0 +1,9 @@
+<!-- Optional demo-only JSONL collection. NEW proposed integration, not TCC.
+     Copy only demo-generated JSONL to this path in an isolated IOT-LAB,
+     adjust permissions and verify existence. Do not collect real camera data. -->
+<ossec_config>
+  <localfile>
+    <log_format>json</log_format>
+    <location>/var/log/iot-lab/iot-demo-events.jsonl</location>
+  </localfile>
+</ossec_config>

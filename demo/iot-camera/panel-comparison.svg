@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650">
+<rect width="1280" height="650" fill="#0c1725"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="40" y="48" font-size="15" font-weight="bold" letter-spacing="2" fill="#80b6dc">CYBER DEFENSE / DEMONSTRAÇÃO IoT</text>
+<text x="40" y="90" font-size="30" font-weight="bold" fill="#eaf4ff">Dois estados do painel de câmera</text>
+<rect x="40" y="111" width="1200" height="48" rx="8" fill="#1d3349" stroke="#3f607f"/>
+<text x="56" y="140" font-size="16" font-weight="bold" fill="#e9f3fc">SIMULAÇÃO DE COMPROMETIMENTO DO PAINEL</text>
+<rect x="40" y="182" width="588" height="384" rx="12" fill="#13273b" stroke="#35516c"/>
+<rect x="652" y="182" width="588" height="384" rx="12" fill="#13273b" stroke="#35516c"/>
+<path d="M40 236H628 M652 236H1240" stroke="#35516c"/>
+<text x="58" y="215" font-size="17" font-weight="bold" fill="#eaf4ff">IoT Camera · LAB</text>
+<text x="610" y="215" font-size="13" text-anchor="end" fill="#8ce6bf">ESTADO INICIAL</text>
+<text x="670" y="215" font-size="17" font-weight="bold" fill="#eaf4ff">IoT Camera · LAB</text>
+<text x="1222" y="215" font-size="13" text-anchor="end" fill="#ffab9f">INTEGRIDADE ALTERADA</text>
+<rect x="58" y="254" width="552" height="150" rx="8" fill="#0b1828" stroke="#416078"/>
+<rect x="670" y="254" width="552" height="150" rx="8" fill="#482c32" stroke="#ea9b89"/>
+<text x="334" y="318" text-anchor="middle" font-size="21" font-weight="bold" fill="#bad3e8">PAINEL ADMINISTRATIVO</text>
+<text x="334" y="346" text-anchor="middle" font-size="14" fill="#a6bdcf">Ambiente de demonstração</text>
+<text x="946" y="318" text-anchor="middle" font-size="21" font-weight="bold" fill="#ffccbf">DEFACE SIMULADO</text>
+<text x="946" y="346" text-anchor="middle" font-size="14" fill="#ffccbf">Alteração visual do arquivo local</text>
+<g font-size="15" fill="#c8d9e6">
+<text x="58" y="435">Dispositivo</text><text x="610" y="435" text-anchor="end">CAM-FICTICIA-01</text>
+<text x="58" y="466">Dados</text><text x="610" y="466" text-anchor="end">3 registros de teste</text>
+<text x="58" y="497">Integridade HTML</text><text x="610" y="497" text-anchor="end">Original</text>
+<text x="58" y="528">Rede externa</text><text x="610" y="528" text-anchor="end">Nenhuma</text>
+<text x="670" y="435">Dispositivo</text><text x="1222" y="435" text-anchor="end">CAM-FICTICIA-01</text>
+<text x="670" y="466">Dados</text><text x="1222" y="466" text-anchor="end">3 registros copiados</text>
+<text x="670" y="497">Integridade HTML</text><text x="1222" y="497" text-anchor="end" fill="#ffab9f">Alterada</text>
+<text x="670" y="528">Rede externa</text><text x="1222" y="528" text-anchor="end">Nenhuma</text>
+</g>
+<path d="M58 447H610 M58 478H610 M58 509H610 M670 447H1222 M670 478H1222 M670 509H1222" stroke="#334d63"/>
+<text x="40" y="606" font-size="15" fill="#a6bdcf">O painel alterado demonstra o impacto sobre a integridade da interface administrativa.</text>
+</g>
+</svg>

@@ -1,24 +1,7 @@
-# Screenshots
+# Capturas do laboratório
 
-Esta pasta contém evidências visuais sanitizadas do laboratório.
+- [VirtualBox](virtualbox-lab-vms-sanitized.png): captura do backup original, com os nomes das VMs e o texto de status padronizados para esta edição (três VMs em execução).
+- [Dashboard SSH](wazuh-ssh-events-sanitized.png): artigo, ocultação opaca de identificadores; preserva 306 hits sob filtro e evento SSH inválido, sem provar quantidade de ataques distintos ou bloqueio.
+- [Painel normal/alterado](../demo/iot-camera/panel-comparison.png): reconstrução ilustrativa nova. Não há captura original de câmera, firmware, Hydra, e-mail ou firewall no backup.
 
-## Regras para imagens públicas
-
-Antes de publicar prints:
-
-- ocultar IPs reais;
-- ocultar nomes reais das VMs;
-- ocultar hostnames;
-- ocultar usuário local;
-- ocultar e-mails;
-- ocultar tokens;
-- ocultar chaves;
-- ocultar qualquer dado que identifique a rede doméstica.
-
-## Arquivos previstos
-
-- `virtualbox-lab-vms-sanitized.png` — VMs do laboratório no VirtualBox, com nomes sanitizados.
-- `wazuh-agent-connected-sanitized.png` — agente Wazuh conectado, com IP/hostname ocultados.
-- `wazuh-alert-bruteforce-sanitized.png` — alerta de brute force sanitizado.
-- `email-alert-sanitized.png` — e-mail de alerta sanitizado.
-- `active-response-block-sanitized.png` — validação do bloqueio sanitizada.
+Não representar artefatos de exemplo como evidência histórica.

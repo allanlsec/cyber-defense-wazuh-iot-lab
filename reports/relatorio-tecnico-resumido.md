@@ -1,52 +1,17 @@
-# Relatório técnico resumido
+# Relatório técnico | IoT Detection & Response Lab
 
-## Projeto
-
-**Detecção Inteligente: Mitigação de Ataques Cibernéticos em IoT**
-
-## Autor
-
-Allan Lopes da Silva  
-Defesa Cibernética — Faculdade Impacta
-
-## Resumo
-
-O projeto apresenta uma prova de conceito em ambiente virtualizado para demonstrar a detecção e mitigação de ataques cibernéticos em um cenário residencial/IoT simulado.
-
-A solução utiliza Wazuh SIEM/XDR para coleta e correlação de logs, regras customizadas para identificação de eventos suspeitos e Active Response para bloqueio automatizado de IPs durante incidentes.
+Allan Lopes da Silva, Defesa Cibernética, Faculdade Impacta, 2026.
 
 ## Problema
+Câmeras e outros dispositivos IoT podem disponibilizar serviços vulneráveis a falhas de configuração e autenticação. O comprometimento pode afetar a privacidade, a integridade da interface e a disponibilidade.
 
-Ambientes domésticos com dispositivos IoT podem apresentar senhas fracas, configurações padrão e baixa visibilidade de eventos suspeitos. Isso amplia a superfície de ataque e dificulta a identificação precoce de comportamentos anômalos.
+## Metodologia
+O projeto integra a descoberta de exposição e o impacto de um comprometimento simulado ao hardening e à resposta defensiva. A infraestrutura virtual utiliza Kali Linux, um servidor Ubuntu monitorado e um gerenciador Wazuh. As regras distinguem eventos de rede, aplicação e autenticação, com atenção especial a correlação e controle de falsos positivos.
 
-## Solução proposta
-
-Criar um laboratório com três VMs principais:
-
-- `LAB-KALI`: máquina de testes controlados;
-- `LAB-WEB`: servidor monitorado com Nginx, OpenSSH e Wazuh Agent;
-- `LAB-WAZUH`: Wazuh Manager para correlação, alertas e resposta.
-
-## Resultados
-
-Foram validados:
-
-- comunicação entre as VMs;
-- agente Wazuh ativo;
-- detecção de autenticações inválidas;
-- detecção de brute force controlado;
-- detecção de varredura;
-- regras customizadas;
-- envio de e-mail em tempo real;
-- resposta ativa com bloqueio de IP.
-
-## Limitações
-
-- DoS, exfiltração e backdoor foram tratados apenas como riscos conceituais, sem execução prática no escopo publicado.
-- n8n foi estudado, mas não implementado no laboratório.
-- módulo de análise de CVEs ficou como melhoria futura.
-- evidências adicionais devem ser adicionadas em versão posterior.
+## Resultado
+Os artefatos do TCC mostram três VMs e um evento de autenticação inválida no Wazuh. A demonstração local de câmera verificou cópia e restauração por SHA-256. O modelo de resposta passou sete condições lógicas de detecção e contenção, incluindo recuperação de acesso e preservação da administração. A validação em VMs dos parâmetros revisados permanece um ensaio independente.
 
 ## Conclusão
+O laboratório oferece base para estudar hardening, monitoramento SIEM/XDR, engenharia de detecção e resposta a incidentes. Sensores de rede, inventário de firmware/CVE, métricas de tempo e testes de falsos positivos são evoluções relevantes.
 
-O laboratório demonstrou que ferramentas open source podem ser aplicadas em ambiente acadêmico e controlado para aumentar a visibilidade, detectar comportamentos suspeitos e executar resposta ativa contra eventos de segurança.
+[Resultados detalhados](../docs/08-resultados-e-evidencias.md) | [Evidências](../evidence/README.md) | [Roadmap](../docs/10-proximos-passos.md)
