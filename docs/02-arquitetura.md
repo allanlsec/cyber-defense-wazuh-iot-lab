@@ -1,39 +1,31 @@
-# 02 — Arquitetura
+# Arquitetura e endereçamento
 
-## Componentes principais
+![Arquitetura](../diagrams/architecture.png)
 
-| Componente | Nome sanitizado | Função |
+| VM | Sistema | Papel |
 |---|---|---|
-| Kali Linux | `LAB-KALI` | Máquina de testes controlados |
-| Wazuh Manager | `LAB-WAZUH` | SIEM/XDR, correlação de eventos, alertas e resposta |
-| Ubuntu Server + Wazuh Agent + Nginx | `LAB-WEB` | Servidor monitorado/alvo do laboratório |
+| KALI-LAB | Kali Linux | Nmap e Hydra |
+| IOT-LAB | Ubuntu Server 24.04 LTS | Nginx, OpenSSH, Wazuh Agent, firewall, Fail2Ban |
+| WAZUH-LAB | Ubuntu Server 24.04 LTS | Wazuh Manager, correlação e alertas |
 
-## Host e virtualização
+## Rede de referência para reprodução
 
-Host: estação local com Windows 11  
-Virtualizador: Oracle VirtualBox atualizado  
-Observação: detalhes de hardware, hostname e identificadores locais foram omitidos por segurança.
+| Nó | Endereço |
+|---|---|
+| KALI-LAB | 192.168.77.10/24 |
+| IOT-LAB | 192.168.77.20/24 |
+| WAZUH-LAB | 192.168.77.30/24 |
 
-## Sistemas e recursos
+Use uma Internal Network dedicada no VirtualBox. Confirme que a faixa não coincide com outra rede em uso. O modo Host-Only pode servir a uma interface administrativa separada, sem encaminhamento externo. Instalações e atualizações podem ocorrer em fase de manutenção antes de isolar a rede.
 
-| VM | Sistema | Recursos |
+| Fluxo | Porta/rede | Função |
 |---|---|---|
-| `LAB-WAZUH` | Ubuntu Server 24.04 LTS | 4 GB RAM, 2 CPUs, 250 GB disco |
-| `LAB-WEB` | Ubuntu Server 24.04 LTS | 4 GB RAM, 2 CPUs, 250 GB disco |
-| `LAB-KALI` | Kali Linux 2025.4 | Recursos não detalhados publicamente |
+| KALI-LAB para IOT-LAB | TCP 22, 80, 443 quando habilitado | Testes de rede e autenticação |
+| IOT-LAB para WAZUH-LAB | TCP 1514 | Comunicação do agente |
+| IOT-LAB para WAZUH-LAB | TCP 1515 quando usado | Registro do agente |
+| Manager para agente | Canal do agente | Active Response |
+| Operador SOC | Interface administrativa autorizada | Dashboard, triagem e recuperação |
 
-## Rede
+O painel de câmera é uma réplica independente e não requer agente. O endereçamento acima é o plano de reprodução, não uma exportação das configurações originais. A topologia histórica menciona NAT e, no início, Bridge; não há registro conclusivo do modo final. A versão histórica dos componentes Wazuh não foi registrada.
 
-O laboratório foi inicialmente configurado em modo Bridge, com modo promíscuo habilitado para permitir maior visibilidade do tráfego durante os testes.
-
-Após a validação inicial, a proposta de endurecimento do ambiente prevê a migração das VMs críticas para uma rede Host-Only/segmentada, reduzindo a exposição em relação aos demais dispositivos da rede doméstica.
-
-## Sanitização
-
-Os endereços IP reais do laboratório não são publicados. No repositório, são usados nomes representativos:
-
-- `LAB-KALI`
-- `LAB-WAZUH`
-- `LAB-WEB`
-
-Essa abordagem evita expor IPs privados, hostnames, nomes de máquinas, usuários locais, caminhos internos e demais identificadores.
+**Referências:** [VirtualBox](https://www.virtualbox.org/manual/ch06.html), [Wazuh](https://documentation.wazuh.com/), [arquitetura em PDF](../diagrams/arquitetura-lab.pdf).

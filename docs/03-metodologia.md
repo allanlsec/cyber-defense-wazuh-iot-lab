@@ -1,39 +1,14 @@
 # 03 — Metodologia
 
-## Abordagem
+1. Estabelecer escopo, autorização e inventário de ativos.
+2. Contextualizar exposição IoT com metadados fictícios, sem buscar alvos de terceiros.
+3. Demonstrar confidencialidade e integridade em réplica descartável do painel.
+4. Aplicar hardening conforme fabricante: firmware, senha, serviços e rede. Registrar antes/depois sem segredos.
+5. Preparar VMs isoladas, Wazuh Agent, OpenSSH e Nginx; verificar conectividade interna.
+6. Registrar baseline; executar varredura e falhas SSH deliberadamente inválidas, limitadas.
+7. Correlacionar eventos por origem, regra, janela e agente; separar rede, aplicação e autenticação.
+8. Ensaiar detecção sem bloqueio; depois validar resposta temporária com allowlist.
+9. Confirmar alerta, log de resposta, enforcement no firewall e acesso legítimo; testar expiração.
+10. Registrar resultados e evidências sanitizadas. Não inferir números históricos não medidos.
 
-O projeto foi conduzido como uma prova de conceito em laboratório virtualizado. O objetivo não foi atacar sistemas reais, mas sim validar um fluxo defensivo de detecção e resposta em ambiente próprio e controlado.
-
-## Etapas
-
-1. Criação das VMs no VirtualBox.
-2. Configuração da rede do laboratório.
-3. Instalação do Wazuh Manager.
-4. Configuração do servidor monitorado com Wazuh Agent, Nginx e OpenSSH.
-5. Validação de comunicação entre agente e manager.
-6. Geração de eventos controlados a partir do Kali Linux.
-7. Análise dos logs coletados.
-8. Ajuste de regras customizadas.
-9. Configuração e validação do Active Response.
-10. Teste de envio de e-mail em tempo real.
-11. Registro das dificuldades técnicas e resultados.
-
-## Fontes de log
-
-- `/var/log/auth.log`
-- syslog
-- logs do OpenSSH
-- logs do Nginx
-- alertas do Wazuh
-
-## Critérios de validação
-
-O fluxo foi considerado funcional quando:
-
-- o evento suspeito era gerado no ambiente controlado;
-- o Wazuh Agent coletava o log;
-- o Wazuh Manager correlacionava o evento;
-- o alerta era gerado;
-- o e-mail era enviado em tempo real;
-- o mecanismo de resposta bloqueava o IP de origem;
-- nova tentativa de acesso SSH falhava após o bloqueio.
+[Cenários](04-cenarios-de-teste.md) · [Procedimento e rollback](13-reproducao.md) · [Testes](../tests/test-plan.md).

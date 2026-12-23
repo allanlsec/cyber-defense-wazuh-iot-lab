@@ -1,0 +1,21 @@
+{
+  "provenance": "invented demonstration data; no real camera",
+  "device": "CAM-FICTICIA-01",
+  "records": [
+    {
+      "record_id": "DUMMY-01",
+      "event": "test-motion",
+      "value": "synthetic"
+    },
+    {
+      "record_id": "DUMMY-02",
+      "event": "test-motion",
+      "value": "synthetic"
+    },
+    {
+      "record_id": "DUMMY-03",
+      "event": "test-motion",
+      "value": "synthetic"
+    }
+  ]
+}

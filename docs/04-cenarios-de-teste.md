@@ -1,23 +1,18 @@
-# 04 — Cenários de teste
+# Cenários de teste
 
-## Cenários executados
+| ID | Escopo | Estímulo | Sinal ou critério esperado |
+|---|---|---|---|
+| IOT-01 | Inventário | Análise de serviços no exemplo Shodan | Identificar superfície de exposição |
+| IOT-02 | Confidencialidade | Cópia dos dados do painel | Preservação dos registros copiados |
+| IOT-03 | Integridade | Defacement do painel local | Alteração observável e restauração validada |
+| IOT-04 | Hardening | Checklist de configuração e atualização | Controle verificado ou lacuna registrada |
+| NET-01 | Rede | Nmap das portas do servidor | Serviços acessíveis conforme configuração |
+| SSH-01 | Autenticação | Tentativas deliberadamente inválidas | Log SSH com origem identificada |
+| DET-01 | Correlação | Repetição da mesma origem | Regra 100032 após validação do logtest |
+| NEG-01 | Falso positivo | Origens distintas ou fora da janela | Nenhum bloqueio indevido |
+| AR-01 | Resposta | Regra correlacionada | Bloqueio observado no host |
+| F2B-01 | Defesa independente | Ensaiar jail SSH | Ban e unban temporários |
+| REC-01 | Recuperação | Expiração da política | Acesso restabelecido |
+| NOT-01 | Notificação | Canal autorizado | Alerta recebido e rastreável |
 
-| Cenário | Status |
-|---|---|
-| Tentativas de login SSH inválidas | Executado |
-| Brute force SSH controlado | Executado |
-| Varredura de portas com Nmap | Executado |
-| Teste em Nginx | Executado |
-| Bloqueio automático de IP | Executado |
-| Bloqueio manual com firewall/fail2ban | Executado |
-| Envio de e-mail em tempo real | Executado |
-| Exfiltração de dados | Apenas conceitual |
-| Backdoor | Apenas conceitual |
-| DoS | Fora do escopo executado |
-| n8n | Estudado, mas não implementado |
-
-## Observação sobre testes ofensivos
-
-Os testes foram executados exclusivamente em ambiente próprio e controlado, com finalidade acadêmica e defensiva.
-
-O repositório não contém instruções operacionais para ataque contra terceiros.
+Acesse [plano de teste](../tests/test-plan.md), [resultados](08-resultados-e-evidencias.md) e [evidências](../evidence/README.md).

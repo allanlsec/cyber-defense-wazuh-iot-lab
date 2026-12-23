@@ -1,0 +1,12 @@
+# Candidate, not historical. Install as dedicated jail override only after
+# checking installed filter, journal backend, firewall actions, allowlist.
+# Enabled false until explicit controlled test.
+[sshd]
+enabled = false
+port = ssh
+filter = sshd
+backend = systemd
+maxretry = 5
+findtime = 120
+bantime = 300
+ignoreip = 127.0.0.1/8 ::1 192.168.77.30

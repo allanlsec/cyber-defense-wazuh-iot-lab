@@ -1,0 +1,13 @@
+# Example site for isolated IOT-LAB. No real camera or sensitive content.
+# Ensure the address belongs to the isolated adapter before enabling.
+server {
+    listen 192.168.77.20:80;
+    server_name lab-web.invalid;
+    root /var/www/iot-lab;
+    index index.html;
+    access_log /var/log/nginx/access.log combined;
+    error_log /var/log/nginx/error.log warn;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

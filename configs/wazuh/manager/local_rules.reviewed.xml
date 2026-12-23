@@ -1,0 +1,38 @@
+<!-- Candidate for Wazuh 4.x. NOT historical backup; validate base rule IDs and decoder fields using logtest.
+     Load either this file or historical example, never both. No automatic response on scan/web errors. -->
+<group name="custom,iot_lab,">
+  <rule id="100010" level="3">
+    <if_sid>500</if_sid>
+    <match type="regex">Connection refused|denied|SYN</match>
+    <description>LAB: rejected connection indicator (telemetry dependent)</description>
+    <group>stealth_scan_base,</group>
+  </rule>
+  <rule id="100011" level="12" frequency="3" timeframe="2400">
+    <if_matched_sid>100010</if_matched_sid>
+    <same_srcip />
+    <description>LAB: repeated rejected connection indicators from one source</description>
+    <group>network_scan,investigate,</group>
+  </rule>
+  <rule id="100021" level="5">
+    <if_sid>31101</if_sid>
+    <description>LAB: web error event; investigate context</description>
+    <group>web_error,</group>
+  </rule>
+  <rule id="100022" level="9">
+    <if_sid>31151</if_sid>
+    <description>LAB: repeated web errors; investigate, not proof of Nmap</description>
+    <group>web_error,investigate,</group>
+  </rule>
+  <rule id="100031" level="5">
+    <if_sid>5710</if_sid>
+    <description>LAB: SSH invalid user event</description>
+    <group>authentication_failed,lab_ssh_failure,</group>
+  </rule>
+  <rule id="100032" level="12" frequency="5" timeframe="120">
+    <if_matched_sid>100031</if_matched_sid>
+    <same_srcip />
+    <description>LAB: correlated SSH failures from same source; validate before containment</description>
+    <group>authentication_failed,brute_force,lab_ssh_correlated,</group>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+</group>

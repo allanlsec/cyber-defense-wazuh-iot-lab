@@ -1,0 +1,14 @@
+{
+  "provenance": "actual local computation using synthetic demonstration data, not historical TCC",
+  "records_copied": 3,
+  "bytes_copied": 419,
+  "synthetic_original_sha256": "7fe141ce34bceeb235c16e7dfeca8b8e3519c534ab344ea4bd2bdc838fafaaf9",
+  "synthetic_copy_sha256": "7fe141ce34bceeb235c16e7dfeca8b8e3519c534ab344ea4bd2bdc838fafaaf9",
+  "export_integrity_equal": true,
+  "baseline_sha256": "6099d49945d9a4f7f1cf51bfe83b591d62cc83bdfab6dec1be62f88f588eda8d",
+  "defaced_sha256": "94dd22e14907cbf60368bb299678b0ba0970f932f08875754f27c90cde170513",
+  "restored_sha256": "6099d49945d9a4f7f1cf51bfe83b591d62cc83bdfab6dec1be62f88f588eda8d",
+  "deface_changed_integrity": true,
+  "restoration_equal": true,
+  "external_network_used": false
+}

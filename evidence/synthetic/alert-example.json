@@ -1,0 +1,8 @@
+{
+  "provenance": "synthetic illustrative schema; not Wazuh-generated, not a test result",
+  "rule": {"id": "100032", "level": 12, "description": "LAB: correlated SSH failures from same source"},
+  "agent": {"name": "IOT-LAB"},
+  "data": {"srcip": "192.168.77.10", "srcuser": "iot-lab-nonexistent"},
+  "example_only": true,
+  "action_verified": false
+}

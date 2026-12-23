@@ -1,0 +1,9 @@
+# Proposed hardening after configuring verified key-based access.
+# Validate effective configuration (sshd -T) and syntax (sshd -t).
+# Keep console session and rollback available. Do not apply blind.
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+MaxAuthTries 3
+PermitEmptyPasswords no
